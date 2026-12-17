@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04111d">
+<title>星光相册 · 极光雪杉示例</title>
+<style>
+  :root { --aurora: 1; --card-scale: 1; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    color: #eef3e7; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(ellipse 80% 56% at 50% 28%, #0c3a46 0%, #062332 32%, #03121f 65%, #01060d 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; opacity: var(--aurora); }
+  .aurora i {
+    position: absolute; display: block; width: 86vw; height: 52vh; left: -8vw; top: -10vh;
+    background: linear-gradient(92deg, transparent 0%, rgba(19,174,153,.06) 15%, rgba(52,230,191,.22) 40%, rgba(112,244,216,.10) 59%, transparent 88%);
+    filter: blur(36px); mix-blend-mode: screen; border-radius: 52% 48% 60% 40%; transform: rotate(-15deg);
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+  }
+  .aurora i:nth-child(2) {
+    width: 74vw; height: 50vh; left: 30vw; top: -5vh;
+    background: linear-gradient(80deg, transparent 0%, rgba(45,107,186,.15) 24%, rgba(92,223,216,.15) 50%, rgba(131,135,229,.12) 67%, transparent 93%);
+    transform: rotate(9deg); animation-duration: 22s; animation-direction: alternate-reverse;
+  }
+  .aurora i:nth-child(3) {
+    width: 78vw; height: 28vh; left: 7vw; top: 20vh; opacity: .55;
+    background: linear-gradient(92deg, transparent, rgba(41,213,171,.13) 30%, rgba(141,249,224,.17) 55%, transparent);
+    transform: rotate(-3deg); animation-duration: 16s;
+  }
+  .aurora i:nth-child(4) {
+    width: 65vw; height: 65vh; left: 20vw; top: 61vh;
+    background: radial-gradient(ellipse at 50% 50%, rgba(13,107,105,.22), transparent 68%);
+    filter: blur(45px); animation: none; transform: none;
+  }
+  @keyframes aurora-drift {
+    0% { translate: -4vw 0; scale: 1 1; opacity: .65; }
+    50% { translate: 5vw 2vh; scale: 1.12 .9; opacity: 1; }
+    100% { translate: -1vw -1vh; scale: .92 1.12; opacity: .75; }
+  }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+  .topbar { position: fixed; z-index: 8; top: 26px; left: 38px; right: 38px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  .brand { display: flex; gap: 13px; align-items: flex-start; color: #f0d596; }
+  .brand .spark { font-size: 24px; line-height: 1; margin-top: 3px; text-shadow: 0 0 16px #f6c77a99; }
+  .brand-title { font-family: Georgia, "Songti SC", "STSong", "SimSun", serif; font-size: 22px; letter-spacing: 5px; line-height: 1.1; color: #f0d79c; }
+  .brand small { display: block; margin-top: 8px; color: #a5c0b1; font-size: 9px; letter-spacing: 2.2px; font-family: Arial, sans-serif; }
+  .brand em { font-style: normal; color: #a0d4c1; letter-spacing: 1px; }
+  .example-badge { border: 1px solid #b6c6a759; color: #d1d9bd; font-size: 11px; padding: 7px 12px; border-radius: 30px; background: #0a1c21ae; backdrop-filter: blur(9px); white-space: nowrap; }
+  .album-info { position: fixed; z-index: 5; left: 4.3vw; top: 31%; width: min(300px, 28vw); pointer-events: none; }
+  .album-info > * { pointer-events: auto; }
+  .eyebrow { color: #c9ba8c; font: 11px/1.5 Georgia, serif; letter-spacing: 2.4px; text-transform: uppercase; white-space: nowrap; }
+  .album-info h1 { margin: 12px 0 6px; color: #fbf5e5; font-family: Georgia, "Songti SC", "STSong", "SimSun", serif; font-size: clamp(38px, 3.4vw, 52px); font-weight: 400; letter-spacing: 7px; line-height: 1.25; text-shadow: 0 2px 32px #031018; }
+  .count { margin: 0 0 16px; font-size: 12px; font-weight: 300; color: #a8c0b7; letter-spacing: 1px; }
+  .count strong { color: #e8dbb5; font-family: Georgia, serif; font-size: 17px; font-weight: 400; margin: 0 2px; }
+  .album-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+  .btn { border: 1px solid #a5b59a52; color: #d6e2d4; background: #0b2227a8; padding: 8px 13px; border-radius: 18px; font: inherit; font-size: 12px; cursor: pointer; backdrop-filter: blur(10px); transition: border-color .2s, background .2s; }
+  .btn:hover { background: #153a3bcc; border-color: #e8cf85b5; color: #fff3d2; }
+  .inline-btns { display: flex; gap: 8px; }
+  .thumbs { display: flex; margin-top: 13px; align-items: center; }
+  .thumbs i { width: 30px; height: 30px; margin-right: -7px; border: 1.5px solid #e8d8aa; border-radius: 50%; box-shadow: 0 2px 10px #000a; display: block; }
+  .thumbs i:nth-child(1) { background: linear-gradient(135deg,#d9a86d,#526b80); }
+  .thumbs i:nth-child(2) { background: linear-gradient(135deg,#5b8d80,#f0cb8c); }
+  .thumbs i:nth-child(3) { background: linear-gradient(135deg,#b65c52,#fbcd82); }
+  .thumbs i:nth-child(4) { background: linear-gradient(135deg,#4fa7b2,#0c3142); }
+  .thumbs i:nth-child(5) { background: linear-gradient(135deg,#929ca5,#f4e3c6); }
+  .thumbs b { margin-left: 15px; font: 11px Georgia, serif; color: #b5c8bf; font-weight: 400; }
+
+  .panel { position: fixed; z-index: 6; right: 2.6vw; top: 9%; width: 238px; padding: 17px 16px 15px; border: 1px solid #8fbb9e28; border-radius: 14px; background: linear-gradient(150deg, #102f36cd, #0a202fbf 58%, #081a27ad); backdrop-filter: blur(17px); box-shadow: 0 18px 55px #00000036, inset 0 1px 0 #c5ffe20d; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; color: #e7d299; font-family: Georgia, "Songti SC", serif; font-size: 15px; letter-spacing: 2px; margin-bottom: 14px; }
+  .panel-head button { border: 0; background: transparent; color: #b9c8b8; font-size: 10px; cursor: pointer; padding: 2px 0; }
+  .field { margin-bottom: 10px; }
+  .field .lab { display: flex; justify-content: space-between; font-size: 11px; color: #b9d0c5; letter-spacing: 1px; margin-bottom: 4px; }
+  .field output { color: #e5d7ae; font-family: Georgia, serif; letter-spacing: 0; }
+  input[type="range"] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 14px; background: transparent; margin: 0; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg,#bdbe8c,#e4d099); border-radius: 2px; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 9px; height: 9px; margin-top: -3.5px; border-radius: 50%; border: 0; background: #f5dfa4; box-shadow: 0 0 9px #f1dc9a; }
+  input[type="range"]::-moz-range-track { height: 2px; background: #c5bd85; }
+  input[type="range"]::-moz-range-thumb { width: 9px; height: 9px; border: 0; border-radius: 50%; background: #f5dfa4; }
+  .panel hr { border: 0; border-top: 1px solid #bfdcbf22; margin: 15px 0 12px; }
+  .sub-title { color: #d0c694; font-size: 10px; letter-spacing: 2px; margin-bottom: 6px; }
+  .option { display: flex; gap: 9px; align-items: center; width: 100%; padding: 6px 0; border: 0; background: transparent; color: #b8cbc2; text-align: left; font: inherit; font-size: 11px; cursor: pointer; }
+  .option b { font-weight: 400; color: #e0d6a6; font-size: 13px; width: 16px; }
+  .option:hover, .option.on { color: #fff6d9; }
+  .option.on b { color: #f9df9a; }
+  .hint { color: #759591; font-size: 9px; letter-spacing: .5px; margin: 12px 0 0; }
+
+  .dock { position: fixed; z-index: 7; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 3px; padding: 5px; border-radius: 32px; border: 1px solid #b9d2bb2c; background: #07151bd9; backdrop-filter: blur(15px); box-shadow: 0 8px 32px #00000055; }
+  .dock button { border: 1px solid transparent; border-radius: 24px; background: transparent; color: #8fa8a2; min-width: 78px; padding: 7px 12px 6px; font: inherit; font-size: 10px; cursor: pointer; }
+  .dock button b { display: block; font-size: 16px; font-weight: 400; margin-bottom: 3px; color: #a6bbb1; }
+  .dock button.active { background: #b8a36924; border-color: #cdb36b57; color: #f2ddb0; }
+  .dock button.active b { color: #f3d99d; }
+  .dock button:hover { color: #e6d8b2; }
+  .footnote { position: fixed; z-index: 7; left: 38px; bottom: 24px; color: #6b8988; font: 8px Arial, sans-serif; letter-spacing: 2px; pointer-events: none; }
+  .footnote span { display: block; margin-top: 4px; color: #6a9088; font-size: 9px; letter-spacing: .6px; font-family: "Microsoft YaHei", sans-serif; }
+
+  .album-cloud { position: fixed; z-index: 3; inset: 0; pointer-events: none; opacity: 0; }
+  .polaroid { position: absolute; left: 0; top: 0; width: 72px; height: 88px; padding: 5px 5px 15px; background: #f2ecdd; border: 1px solid #fff4dc66; border-radius: 2px; box-shadow: 0 4px 16px #0009, 0 0 16px #ffe4a622; will-change: transform; overflow: hidden; }
+  .polaroid .ph { display: block; width: 100%; height: 58px; border-radius: 1px; position: relative; overflow: hidden; }
+  .polaroid .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, #071722a8 100%); }
+  .polaroid .ph span { position: absolute; z-index: 1; left: 0; right: 0; bottom: 5px; text-align: center; color: #fff3d9; text-shadow: 0 1px 5px #000; font: 17px Georgia, serif; }
+  .polaroid small { display: block; padding-top: 4px; color: #8b6e45; font: 6px Georgia, serif; letter-spacing: 1px; text-align: center; white-space: nowrap; overflow: hidden; }
+  .polaroid:nth-child(3n) { width: 62px; height: 78px; }
+  .polaroid:nth-child(4n+1) { width: 79px; height: 95px; }
+  .polaroid:nth-child(3n) .ph { height: 49px; }
+  .polaroid:nth-child(4n+1) .ph { height: 64px; }
+
+  .toast { position: fixed; z-index: 20; left: 50%; top: 18%; transform: translateX(-50%) translateY(-7px); padding: 9px 16px; color: #e7f0dd; font-size: 12px; border: 1px solid #bdd8bd44; border-radius: 24px; background: #0a202ae8; backdrop-filter: blur(14px); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  body.only-tree .album-info, body.only-tree .panel, body.only-tree .dock, body.only-tree .footnote, body.only-tree .example-badge { display: none; }
+  body.immersive .album-info, body.immersive .panel, body.immersive .footnote, body.immersive .topbar, body.immersive .example-badge { display: none; }
+  body.immersive .dock { opacity: .35; }
+  body.no-effects .aurora { display: none; }
+
+  @media (max-width: 760px) {
+    .topbar { top: max(16px, env(safe-area-inset-top)); left: 18px; right: 16px; }
+    .brand .spark { font-size: 19px; }
+    .brand-title { font-size: 16px; letter-spacing: 4px; }
+    .brand small { font-size: 7px; letter-spacing: 1.4px; margin-top: 5px; }
+    .brand em { display: none; }
+    .example-badge { display: none; }
+    .album-info { left: 22px; top: 15.5%; width: 194px; }
+    .eyebrow { font-size: 8px; letter-spacing: 2px; }
+    .album-info h1 { font-size: 35px; letter-spacing: 6px; margin: 8px 0 5px; }
+    .count { font-size: 10px; margin-bottom: 10px; }
+    .btn { font-size: 10px; padding: 6px 10px; }
+    .thumbs { margin-top: 8px; }
+    .thumbs i { width: 23px; height: 23px; }
+    .thumbs b { font-size: 9px; margin-left: 12px; }
+    .panel { right: 12px; top: 13%; width: 165px; padding: 12px 12px 10px; border-radius: 12px; display: none; }
+    body.panel-open .panel { display: block; }
+    .panel-head { font-size: 12px; margin-bottom: 9px; }
+    .field { margin-bottom: 7px; }
+    .field .lab { font-size: 9px; }
+    .hint { display: none; }
+    .dock { bottom: max(13px, env(safe-area-inset-bottom)); padding: 4px; gap: 2px; }
+    .dock button { min-width: 69px; padding: 6px 7px 5px; font-size: 9px; }
+    .dock button b { font-size: 14px; }
+    .footnote { display: none; }
+    .polaroid { width: 55px; height: 68px; padding: 4px 4px 12px; }
+    .polaroid .ph { height: 43px; }
+    .polaroid small { font-size: 5px; padding-top: 3px; }
+    .polaroid:nth-child(3n) { width: 48px; height: 60px; }
+    .polaroid:nth-child(4n+1) { width: 59px; height: 72px; }
+    .polaroid:nth-child(3n) .ph { height: 37px; }
+    .polaroid:nth-child(4n+1) .ph { height: 47px; }
+    .toast { top: 12%; font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
+</style>
+</head>
+<body data-mode="tree">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="scene" aria-label="极光雪杉示例场景"></canvas>
+<div id="photoCloud" class="album-cloud" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="spark">✦</span><span><span class="brand-title">拾光圣诞</span><small>A LITTLE CHRISTMAS MAGIC <em>· 让小小的圣诞魔法</em></small></span></div>
+  <span class="example-badge">风格示例 · 极光雪杉</span>
+</header>
+
+<section class="album-info" aria-label="相册标题">
+  <div class="eyebrow">CHRISTMAS MEMORIES · 圣诞回忆</div>
+  <h1>星光相册</h1>
+  <p class="count">已放入 <strong>26</strong> 张照片</p>
+  <div class="album-actions">
+    <div class="inline-btns"><button class="btn" id="btnReplace">更换照片</button><button class="btn" id="btnClear">清空</button></div>
+    <button class="btn" id="btnShare">分享作品</button>
+  </div>
+  <div class="thumbs"><i></i><i></i><i></i><i></i><i></i><b>+21</b></div>
+</section>
+
+<aside class="panel" aria-label="场景设置">
+  <div class="panel-head"><span>场景设置</span><button id="btnReset" type="button">恢复默认</button></div>
+  <div class="field"><div class="lab"><label for="zoom">镜头缩放</label><output id="zoomOut">100%</output></div><input id="zoom" type="range" min="75" max="125" value="100"></div>
+  <div class="field"><div class="lab"><label for="aurora">极光亮度</label><output id="auroraOut">100%</output></div><input id="aurora" type="range" min="20" max="140" value="100"></div>
+  <div class="field"><div class="lab"><label for="treeLight">树体亮度</label><output id="treeLightOut">100%</output></div><input id="treeLight" type="range" min="45" max="130" value="100"></div>
+  <div class="field"><div class="lab"><label for="photoSize">图片大小</label><output id="photoSizeOut">100%</output></div><input id="photoSize" type="range" min="65" max="125" value="100"></div>
+  <div class="field"><div class="lab"><label for="growth">生长进度</label><output id="growthOut">100%</output></div><input id="growth" type="range" min="0" max="100" value="100"></div>
+  <hr>
+  <div class="sub-title">场景选项</div>
+  <button class="option" id="optOnly" type="button"><b>◉</b>仅看树体</button>
+  <button class="option on" id="optEffects" type="button"><b>✧</b>光效开启</button>
+  <button class="option" id="optAngle" type="button"><b>↺</b>重置视角</button>
+  <p class="hint">拖动旋转 · 滚轮或双指缩放</p>
+</aside>
+
+<nav class="dock" aria-label="演示模式">
+  <button class="active" data-act="tree" type="button"><b>△</b>圣诞模式</button>
+  <button data-act="album" type="button"><b>▦</b>照片模式</button>
+  <button data-act="grow" type="button"><b>◌</b>静置生长</button>
+  <button data-act="immersive" type="button"><b>◒</b>沉浸</button>
+</nav>
+
+<div class="footnote">MADE OF LIGHT &amp; LITTLE MEMORIES<span>演示页面 · 不影响正式房间</span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const cv = document.getElementById('scene');
+  const ctx = cv.getContext('2d');
+  const cloud = document.getElementById('photoCloud');
+  const params = new URLSearchParams(location.search);
+  const snapshot = params.has('snapshot');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = innerWidth, H = innerHeight, DPR = 1, CX = W * .54, BASE = H * .82, S = Math.min(H * .72, 660), yaw = .62;
+  let bloomCv = document.createElement('canvas'), bctx = bloomCv.getContext('2d');
+  let mountains = [];
+
+  const state = { zoom: 1, aurora: 1, treeLight: 1, photoSize: 1, effects: true, mode: 'tree' };
+  let grow = snapshot ? 1 : 0, growStart = performance.now();
+  let manualGrow = null, viewBlend = 0, time = 0, last = performance.now();
+
+  function mulberry32(a) { return function () { let t = a += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const rnd = mulberry32(20261217);
+  const TIERS = 5;
+  function radiusAt(t) {
+    const f = t * TIERS - Math.floor(t * TIERS);
+    const tier = .67 + .33 * Math.pow(1 - f, .55);
+    return .40 * Math.pow(Math.max(0, 1 - t), .92) * tier;
+  }
+
+  // Frosted star-dust fir: many tiny mint/ice points, with warm gold only as an accent.
+  const N = innerWidth < 700 ? 9000 : 12500;
+  const pts = [];
+  const ptGroups = [[], [], [], [], []];
+  for (let i = 0; i < N; i++) {
+    const u = rnd();
+    const t = 1 - Math.pow(u, .58);
+    const angle = rnd() * TAU;
+    const f = t * TIERS - Math.floor(t * TIERS);
+    const rr = radiusAt(t) * (.10 + .90 * Math.pow(rnd(), .55));
+    const x = rr * Math.cos(angle), z = rr * Math.sin(angle);
+    const y = t + (rnd() - .5) * .008 - .004 * (1 - f);
+    const q = rnd();
+    let ci;
+    if (q < .032) ci = 4; else if (q < .26) ci = 2; else if (q < .59) ci = 1; else if (q < .89) ci = 0; else ci = 3;
+    const c = [[112, 250, 216], [55, 226, 188], [190, 251, 236], [13, 138, 134], [248, 202, 121]][ci];
+    const size = rnd() < .075 ? 1.6 + rnd() * 1.7 : .68 + Math.pow(rnd(), 2) * 1.3;
+    // A target on the photo sphere, used when switching to 照片模式.
+    const sy = rnd() * 2 - 1, sa = rnd() * TAU, sr = Math.sqrt(Math.max(0, 1 - sy * sy)), R0 = .33 + .07 * rnd();
+    const p = { x, z, y, size, phase: rnd() * TAU, speed: .55 + rnd() * 1.65,
+      sx: sr * Math.cos(sa) * R0, sz: sr * Math.sin(sa) * R0, sy: .48 + sy * R0 };
+    pts.push(p); ptGroups[ci].push(p);
+  }
+  // Ground halo — thin, icy concentric rings and scattered star dust around the fir.
+  const ground = [];
+  const rings = [.46, .57, .69, .82, .97, 1.12];
+  for (let i = 0; i < 3400; i++) {
+    const base = rings[Math.floor(rnd() * rings.length)];
+    const r = base + (rnd() - .5) * .028 * (1 + base);
+    const a = rnd() * TAU;
+    const q = rnd(); const c = q < .58 ? [110, 235, 218] : q < .86 ? [180, 246, 236] : [248, 213, 144];
+    ground.push({ x: r * Math.cos(a), z: r * Math.sin(a), size: .45 + rnd() * .9, r: c[0], g: c[1], b: c[2], phase: rnd() * TAU, speed: .6 + rnd() * 1.4 });
+  }
+  const ornaments = [];
+  for (let i = 0; i < 34; i++) {
+    const t = .08 + rnd() * .80, a = rnd() * TAU, rr = radiusAt(t) * (.87 + rnd() * .13);
+    ornaments.push({ t, x: rr * Math.cos(a), z: rr * Math.sin(a), size: 2.1 + rnd() * 2.6, phase: rnd() * TAU, warm: rnd() < .68 });
+  }
+  const bgStars = [], skyFall = [];
+  for (let i = 0; i < 190; i++) bgStars.push({ x: rnd(), y: rnd() * .74, size: .5 + rnd() * 1.25, phase: rnd() * TAU, a: .18 + rnd() * .62 });
+  for (let i = 0; i < 42; i++) skyFall.push({ x: rnd(), y: rnd(), size: .8 + rnd() * 1.8, phase: rnd() * TAU, speed: .03 + rnd() * .045 });
+
+  // Tiny snow-lit photo placeholders, orbiting in the album-mode star sphere.
+  const photoSets = [
+    ['#143c52,#5eaec6', '❄', 'winter breeze'], ['#7c5540,#f1d8a3', '✧', 'golden hour'], ['#0d3e37,#a2e8c8', '△', 'evergreen'],
+    ['#503e4e,#e6b2a3', '♡', 'for you'], ['#244862,#eee8cf', '✦', 'silent night'], ['#69462d,#e2c17c', '☼', 'home'],
+    ['#163e4e,#8fd5cf', '❄', 'first snow'], ['#47435d,#dfc19b', '✧', 'memories'], ['#124a43,#a0ddc0', '✧', 'together'],
+    ['#774d43,#f6d5b0', '♡', 'merry'], ['#3c3d55,#d6ebed', '☆', 'the star'], ['#1d544c,#dfd3a1', '△', '24.12'],
+    ['#503f5e,#edc8a7', '✧', 'cozy night'], ['#25556b,#d0efda', '❄', 'little things']
+  ];
+  cloud.innerHTML = photoSets.map((p, i) => `<div class="polaroid"><span class="ph" style="background:linear-gradient(150deg,${p[0]})"><span>${p[1]}</span></span><small>${p[2]}</small></div>`).join('');
+  const photos = [...cloud.children];
+
+  function resetMountains() {
+    mountains = [];
+    const r2 = mulberry32(7713);
+    const horizon = BASE - S * .17;
+    for (let layer = 0; layer < 2; layer++) {
+      const pts2 = [], amp = S * (layer ? .06 : .095), step = W / 22;
+      pts2.push([0, H]);
+      for (let x = 0; x <= W + step; x += step) {
+        const peak = Math.sin((x / W) * (layer ? 8.5 : 5.7) + layer * 2.1) * amp * .35 + (r2() - .5) * amp * .6;
+        const side = layer ? .055 : .0;
+        pts2.push([x, horizon - amp * (layer ? .38 : .8) + peak + S * .06 * (1 - layer) + side * S]);
+      }
+      pts2.push([W, H]);
+      mountains.push({ color: layer ? '#05131d' : '#061b26', pts: pts2 });
+    }
+  }
+
+  function resize() {
+    W = innerWidth; H = innerHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    bloomCv.width = Math.max(1, Math.round(W * DPR / 5)); bloomCv.height = Math.max(1, Math.round(H * DPR / 5));
+    if (W < 760) { S = Math.min(H * .54, W * 1.08); BASE = H * .78; CX = W * .5; }
+    else { S = Math.min(H * .72, W * .62); BASE = H * .83; CX = W * .54; }
+    resetMountains();
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  function project(x, z, y, cy, sy2) {
+    const x1 = x * cy + z * sy2, z1 = -x * sy2 + z * cy;
+    const persp = 1 / (1 + z1 * .22);
+    const k = S * state.zoom;
+    return [CX + x1 * k * persp, BASE - y * k * persp + z1 * k * .135 * persp, z1];
+  }
+  function lerp(a, b, e) { return a + (b - a) * e; }
+
+  function drawScene(t, dt) {
+    const cy = Math.cos(yaw), sy2 = Math.sin(yaw);
+    ctx.clearRect(0, 0, W, H);
+    // soft atmospheric glow behind the fir
+    const gx = CX, gy = BASE - S * .46, gr = S * .72;
+    const rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+    rg.addColorStop(0, 'rgba(25,107,99,.20)'); rg.addColorStop(.48, 'rgba(11,56,61,.11)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+    // deep, distant mountain silhouettes
+    for (const m of mountains) { ctx.beginPath(); ctx.moveTo(m.pts[0][0], m.pts[0][1]); for (let i = 1; i < m.pts.length; i++) ctx.lineTo(m.pts[i][0], m.pts[i][1]); ctx.closePath(); ctx.fillStyle = m.color; ctx.fill(); }
+
+    ctx.globalCompositeOperation = 'lighter';
+    // far, quiet winter stars
+    for (const s of bgStars) { const a = s.a * (.45 + .55 * Math.sin(t * .85 + s.phase) ** 2); ctx.fillStyle = `rgba(197,237,238,${a})`; ctx.fillRect(s.x * W, s.y * H, s.size, s.size); }
+    // slow falling ice motes (screen space, very sparse)
+    for (const s of skyFall) { const yy = ((s.y + t * s.speed) % 1.04) - .02; const a = .28 * (.5 + .5 * Math.sin(t * 1.1 + s.phase)); ctx.fillStyle = `rgba(202,244,235,${a})`; ctx.fillRect(s.x * W, yy * H, s.size, s.size); }
+
+    // ground orbit: low elliptical star-dust halo, no heavy glow
+    const groundPaths = Array.from({ length: 7 }, () => new Path2D());
+    for (const p of ground) {
+      const [px, py] = project(p.x, p.z, 0, cy, sy2);
+      if (px < -20 || px > W + 20 || py < 0 || py > H + 20) continue;
+      const tw = .58 + .42 * Math.sin(t * .72 + p.phase) ** 2;
+      const a = Math.min(.99, (.30 + .5 * tw) * state.treeLight);
+      groundPaths[Math.min(6, Math.floor(a * 7))].rect(px, py, p.size, p.size);
+    }
+    ctx.fillStyle = 'rgb(119,235,220)';
+    for (let bi = 0; bi < 7; bi++) { ctx.globalAlpha = (bi + .5) / 7; ctx.fill(groundPaths[bi]); }
+    ctx.globalAlpha = 1;
+
+    // morph the fir into a sphere of stardust in 照片模式
+    const e = viewBlend * viewBlend * (3 - 2 * viewBlend);
+    const alphaTree = Math.max(0, 1 - e);
+    const pointAlpha = 1 - e * .35;
+    const growNow = manualGrow !== null ? manualGrow : grow;
+    const scaleTw = state.treeLight;
+    const groupColors = ['rgb(112,250,216)', 'rgb(55,226,188)', 'rgb(190,251,236)', 'rgb(13,138,134)', 'rgb(248,202,121)'];
+    // Accumulate small rectangles into a handful of Path2D alpha buckets.
+    // This is much faster than changing fillStyle/globalAlpha for 12,000 points.
+    for (let gi = 0; gi < ptGroups.length; gi++) {
+      const buckets = Array.from({ length: 7 }, () => new Path2D());
+      for (const p of ptGroups[gi]) {
+        if (growNow < 1 && p.y > growNow + .015 && e < .2) continue;
+        let x = p.x, z = p.z, y = p.y;
+        if (e > .0001) { x = lerp(x, p.sx, e); z = lerp(z, p.sz, e); y = lerp(y, p.sy, e); }
+        const [px, py, z1] = project(x, z, y, cy, sy2);
+        if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+        const tw = .60 + .40 * Math.sin(t * p.speed + p.phase) ** 2;
+        const depth = .73 + .27 * Math.max(-1, Math.min(1, z1 / .4));
+        const a = Math.min(.95, (.30 + .48 * tw) * depth * scaleTw * pointAlpha);
+        const sz = p.size * (state.zoom < .9 ? .92 : 1);
+        buckets[Math.min(6, Math.floor(a * 7))].rect(px - sz / 2, py - sz / 2, sz, sz);
+      }
+      ctx.fillStyle = groupColors[gi];
+      for (let bi = 0; bi < 7; bi++) { if (buckets[bi]) { ctx.globalAlpha = (bi + .5) / 7; ctx.fill(buckets[bi]); } }
+    }
+    ctx.globalAlpha = 1;
+
+    // warm ornaments: drawn as tiny pearl orbs, only a few
+    if (alphaTree > .05) for (const o of ornaments) {
+      const [px, py] = project(o.x, o.z, o.t, cy, sy2);
+      const pulse = .82 + .18 * Math.sin(t * 1.7 + o.phase);
+      const r = o.size * pulse * (state.zoom < .9 ? .93 : 1);
+      ctx.globalAlpha = alphaTree * state.treeLight;
+      ctx.fillStyle = o.warm ? '#ffd495' : '#f6f2dd';
+      ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
+      ctx.globalAlpha = .17 * alphaTree * state.treeLight;
+      ctx.beginPath(); ctx.arc(px, py, r * 3.1, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    // thin, gilded ribbon winding up the fir
+    if (alphaTree > .02) {
+      const gr2 = 186, ribbonPath = [];
+      for (let i = 0; i <= gr2; i++) {
+        const u = i / gr2, tt = .055 + u * .875;
+        const a = u * TAU * 2.55 + .72 + Math.sin(u * TAU * 1.7) * .09;
+        const rr = radiusAt(tt) * 1.025;
+        const yy = tt + .010 * Math.sin(a + 1.2);
+        ribbonPath.push(project(rr * Math.cos(a), rr * Math.sin(a), yy, cy, sy2));
+      }
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.globalAlpha = .18 * alphaTree * state.treeLight; ctx.strokeStyle = '#f7d28a'; ctx.lineWidth = 5.2;
+      ctx.beginPath(); ribbonPath.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      ctx.globalAlpha = alphaTree * state.treeLight; ctx.strokeStyle = '#eed19a'; ctx.lineWidth = 1.35;
+      ctx.beginPath(); ribbonPath.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      ctx.globalAlpha = 1;
+      // small glints travelling along the ribbon
+      for (let i = 0; i < 13; i++) {
+        const u = ((i / 13 + t * .012) % 1), k = Math.min(gr2, Math.floor(u * gr2)); const p = ribbonPath[k];
+        ctx.fillStyle = 'rgba(255,238,196,.8)'; ctx.fillRect(p[0] - 1, p[1] - 1, 2.3, 2.3);
+      }
+    }
+
+    // the star on top: a warm-gold flat star with a soft halo
+    const starAlpha = Math.max(0, 1 - e * 1.5);
+    if (starAlpha > .01) {
+      const [sx0, sy0] = project(0, 0, 1.028, cy, sy2);
+      const grown = growNow < 1 ? Math.min(1, Math.max(0, (growNow - .54) / .34)) : 1;
+      const r0 = S * .041 * state.zoom * (.65 + .35 * grown) * (1 + .045 * Math.sin(t * 2.2));
+      ctx.save(); ctx.globalAlpha = starAlpha * state.treeLight;
+      ctx.globalCompositeOperation = 'lighter';
+      const halo = ctx.createRadialGradient(sx0, sy0, 0, sx0, sy0, r0 * 4.7);
+      halo.addColorStop(0, 'rgba(255,239,184,.40)'); halo.addColorStop(.25, 'rgba(246,207,127,.20)'); halo.addColorStop(1, 'rgba(255,223,143,0)');
+      ctx.fillStyle = halo; ctx.fillRect(sx0 - r0 * 5, sy0 - r0 * 5, r0 * 10, r0 * 10);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; const rr = i % 2 === 0 ? r0 : r0 * .42; ctx.lineTo(sx0 + Math.cos(a) * rr, sy0 + Math.sin(a) * rr); }
+      ctx.closePath();
+      const sg = ctx.createLinearGradient(sx0, sy0 - r0, sx0, sy0 + r0); sg.addColorStop(0, '#fff0bc'); sg.addColorStop(.5, '#eac278'); sg.addColorStop(1, '#bd8c4f');
+      ctx.fillStyle = sg; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,244,205,.8)'; ctx.lineWidth = .8; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+
+  function drawBloom() {
+    if (!state.effects) return;
+    bctx.clearRect(0, 0, bloomCv.width, bloomCv.height);
+    bctx.drawImage(cv, 0, 0, bloomCv.width, bloomCv.height);
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .42; ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(bloomCv, 0, 0, W, H); ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  function layoutPhotos(t) {
+    const e = viewBlend;
+    cloud.style.opacity = e.toFixed(3);
+    if (e < .01) return;
+    const n = photos.length, ccy = BASE - S * (.48) * state.zoom;
+    for (let i = 0; i < n; i++) {
+      const baseA = i * 2.399963 + .45 + t * .085;
+      const orbitR = S * (.235 + .07 * ((i * 7) % 5) / 5) * state.zoom * state.photoSize;
+      const x = CX + Math.cos(baseA) * orbitR * 1.18;
+      const y = ccy + Math.sin(baseA) * orbitR * .64 * (0.78 + .22 * Math.sin(i * 1.7));
+      const depth = .62 + .38 * Math.sin(baseA * .5 + i * .8);
+      const scale = (.73 + .38 * depth) * state.photoSize * (.45 + .55 * e);
+      const rot = Math.sin(baseA * .9 + i) * 8 + (i % 2 ? 2.3 : -2.1);
+      photos[i].style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      photos[i].style.zIndex = String(2 + Math.round(20 * depth));
+    }
+  }
+
+  function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1900); }
+
+  function updateMode(mode) {
+    state.mode = mode;
+    document.body.dataset.mode = mode;
+    document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('active', b.dataset.act === mode));
+  }
+  document.querySelectorAll('.dock button').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'tree' || a === 'album') { if (grow < 1) { grow = 1; manualGrow = null; } updateMode(a); }
+    else if (a === 'grow') { grow = 0; growStart = performance.now(); manualGrow = null; viewBlend = 0; updateMode('tree'); setSlider('growth', 0); }
+    else if (a === 'immersive') { document.body.classList.toggle('immersive'); toast(document.body.classList.contains('immersive') ? '已进入沉浸模式' : '已退出沉浸模式'); }
+  }));
+
+  function setSlider(id, v) { const el = document.getElementById(id); if (el) { el.value = v; el.dispatchEvent(new Event('input')); } }
+  function bindRange(id, out, apply) {
+    const el = document.getElementById(id), o = document.getElementById(out + 'Out');
+    const run = () => { const v = Number(el.value); o.textContent = v + '%'; apply(v); };
+    el.addEventListener('input', run); run();
+  }
+  bindRange('zoom', 'zoom', v => state.zoom = v / 100);
+  bindRange('aurora', 'aurora', v => { state.aurora = v / 100; document.documentElement.style.setProperty('--aurora', state.aurora); });
+  bindRange('treeLight', 'treeLight', v => state.treeLight = v / 100);
+  bindRange('photoSize', 'photoSize', v => state.photoSize = v / 100);
+  const growthEl = document.getElementById('growth');
+  growthEl.addEventListener('input', () => { manualGrow = Number(growthEl.value) / 100; grow = manualGrow; });
+  document.getElementById('btnReset').addEventListener('click', () => { for (const [id, v] of [['zoom',100],['aurora',100],['treeLight',100],['photoSize',100]]) setSlider(id,v); manualGrow = null; grow = 1; document.getElementById('growth').value = 100; document.getElementById('growthOut').textContent = '100%'; state.effects = true; document.body.classList.remove('no-effects'); document.getElementById('optEffects').classList.add('on'); document.body.classList.remove('only-tree'); document.getElementById('optOnly').classList.remove('on'); yaw = .62; updateMode('tree'); toast('已恢复默认场景'); });
+  document.getElementById('optOnly').addEventListener('click', e => { document.body.classList.toggle('only-tree'); e.currentTarget.classList.toggle('on', document.body.classList.contains('only-tree')); });
+  document.getElementById('optEffects').addEventListener('click', e => { state.effects = !state.effects; document.body.classList.toggle('no-effects', !state.effects); e.currentTarget.classList.toggle('on', state.effects); e.currentTarget.lastChild.textContent = state.effects ? '光效开启' : '光效关闭'; });
+  document.getElementById('optAngle').addEventListener('click', () => { yaw = .62; setSlider('zoom', 100); toast('视角已重置'); });
+  document.getElementById('btnReplace').addEventListener('click', () => toast('示例预览：正式版保留你的照片与房间同步'));
+  document.getElementById('btnClear').addEventListener('click', () => toast('示例预览：这里不会改动正式版照片'));
+  document.getElementById('btnShare').addEventListener('click', () => toast('示例预览：分享功能只在正式版使用'));
+
+  // Mouse drag preview (not required for the demo, but makes the rotation tangible).
+  let drag = false, lastX = 0;
+  cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - lastX) * .006; lastX = e.clientX; });
+  cv.addEventListener('pointerup', e => { drag = false; try { cv.releasePointerCapture(e.pointerId); } catch {} });
+  cv.addEventListener('wheel', e => { e.preventDefault(); state.zoom = Math.max(.75, Math.min(1.25, state.zoom - e.deltaY * .0005)); setSlider('zoom', Math.round(state.zoom * 100)); }, { passive: false });
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (snapshot) { time = 4.25; grow = 1; } else { time = now / 1000; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!snapshot) {
+      if (manualGrow === null) { grow = Math.min(1, grow + dt / 2.75); growthEl.value = Math.round(grow * 100); document.getElementById('growthOut').textContent = Math.round(grow * 100) + '%'; }
+      yaw += dt * .045 * (1 - viewBlend * .6);
+    }
+    const target = state.mode === 'album' ? 1 : 0;
+    viewBlend += (target - viewBlend) * Math.min(1, dt * 3.2); if (Math.abs(target - viewBlend) < .001) viewBlend = target;
+    drawScene(time, dt); drawBloom(); layoutPhotos(time);
+  }
+  // initialise the CSS slider values after all state defaults are ready
+  document.getElementById('growthOut').textContent = snapshot ? '100%' : '0%';
+  if (snapshot) { document.getElementById('growth').value = 100; document.getElementById('growthOut').textContent = '100%'; }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
