@@ -16,9 +16,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" />
   </noscript>
-  <script type="module" crossorigin src="./assets/index-jddUx5ik.js"></script>
+  <script type="module" crossorigin src="./assets/index-addzCAmL.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-FA7gbxlT.css">
-  <style>.poetry-letter{pointer-events:none!important;cursor:default!important}.poetry-letter:hover{border-color:transparent!important;background:transparent!important}</style>
+  <style>
+    .poetry-letter{pointer-events:none!important;cursor:default!important}
+    .poetry-letter:hover{border-color:transparent!important;background:transparent!important}
+    .greeting{pointer-events:none!important;cursor:default!important}
+    .greeting:hover{border-color:transparent!important;background:transparent!important}
+    .rt-perm{font-size:11px;line-height:1.45;color:rgba(255,236,214,.68);padding:0 2px 2px}
+    body.room-readonly #btn-blessing,body.room-readonly #theme-group{opacity:.42}
+    .volume-wrap{display:inline-flex;align-items:center;gap:3px;padding-left:4px}
+    #music-volume{width:64px;accent-color:var(--accent);cursor:pointer}
+  </style>
 </head>
 <body class="intro-pending">
   <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
@@ -26,8 +35,6 @@
   <h1
     id="greeting"
     class="greeting"
-    title="点击编辑祝福语（Enter 确认）"
-    aria-label="圣诞祝福语，点击可修改"
   >Merry Christmas</h1>
 
   <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
@@ -68,6 +75,10 @@
     <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
     <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
     <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
+    <label class="volume-wrap" for="music-volume" title="背景音乐音量（不影响烟花音效）">
+      <span class="quality-title">音乐</span>
+      <input id="music-volume" type="range" min="0" max="100" step="5" value="100" aria-label="背景音乐音量" />
+    </label>
     <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
     <div id="status" class="status">正在点亮星河…</div>
   </div>
@@ -189,6 +200,10 @@
         <button id="btn-blessing-close" class="cam-close" aria-label="关闭祝福编辑">×</button>
       </div>
       <label class="blessing-field">
+        <span>顶部大标题</span>
+        <input id="input-blessing-greeting" class="blessing-input" type="text" maxlength="60" placeholder="Merry Christmas" />
+      </label>
+      <label class="blessing-field">
         <span>称呼 / 抬头</span>
         <input id="input-blessing-to" class="blessing-input" type="text" maxlength="40" placeholder="例如：TO: 亲爱的你" />
       </label>
@@ -234,7 +249,9 @@
     <div class="rt-toggles">
       <label class="rt-toggle"><input type="checkbox" id="rt-sync-blessing" checked /><span>同步大家的祝福</span></label>
       <label class="rt-toggle"><input type="checkbox" id="rt-sync-theme" checked /><span>同步主题配色</span></label>
+      <label class="rt-toggle" title="开启后只有房主可以修改标题、祝福、主题和留言"><input type="checkbox" id="rt-edit-lock" /><span>仅房主可编辑</span></label>
     </div>
+    <div id="rt-perm" class="rt-perm">所有成员都可编辑</div>
     <div id="rt-events" class="rt-events" aria-live="polite"></div>
     <form id="rt-form" class="rt-form">
       <input id="rt-name" class="rt-input rt-name" type="text" maxlength="12" placeholder="我的昵称" aria-label="我的昵称" />
@@ -260,6 +277,30 @@
     <p id="webgl-error-text">请使用支持 WebGL2 的最新版 Chrome、Edge、Safari 或 Firefox，并开启硬件加速。</p>
     <div id="share-fallback" class="hidden"></div>
   </div>
+
+  <script>
+  (() => {
+    const volume = document.getElementById('music-volume');
+    if (!volume) return;
+    let saved = null;
+    try { saved = localStorage.getItem('galaxy_music_volume'); } catch {}
+    if (saved !== null && Number.isFinite(Number(saved))) {
+      volume.value = String(Math.max(0, Math.min(100, Number(saved))));
+    }
+    const apply = () => {
+      const v = Math.max(0, Math.min(100, Number(volume.value) || 0));
+      try { localStorage.setItem('galaxy_music_volume', String(v)); } catch {}
+      const sound = globalThis.__galaxySound;
+      if (sound && sound.musicVolumeGain) sound.musicVolumeGain.gain.value = v / 100;
+    };
+    volume.addEventListener('input', apply);
+    volume.addEventListener('change', apply);
+    const timer = setInterval(() => {
+      if (globalThis.__galaxySound) { apply(); clearInterval(timer); }
+    }, 200);
+    setTimeout(() => clearInterval(timer), 15000);
+  })();
+  </script>
 
 </body>
 </html>
