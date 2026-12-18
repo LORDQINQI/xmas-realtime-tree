@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050308" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="no-referrer" />
+  <title>给亲爱的韵小姐的圣诞树 · 点开有一句祝福</title>
+  <meta name="description" content="有一棵为你点亮的星河圣诞树，还有几句想说的话。点开看看这份圣诞祝福。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="给亲爱的韵小姐的圣诞树" />
+  <meta property="og:description" content="有一棵为你点亮的星河圣诞树，还有几句想说的话。" />
+  <meta property="og:image" content="https://lordqinqi.github.io/xmas-realtime-tree/assets/xmas-share-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="给亲爱的韵小姐的圣诞树" />
+  <meta name="twitter:description" content="有一棵为你点亮的星河圣诞树，还有几句想说的话。" />
+  <meta name="twitter:image" content="https://lordqinqi.github.io/xmas-realtime-tree/assets/xmas-share-cover.jpg" />
+  <meta name="theme-color" content="#050308" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" />
+  </noscript>
+  <script type="module" crossorigin src="./assets/index-rIHHvMTQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FA7gbxlT.css">
+  <style>
+    .poetry-letter{pointer-events:none!important;cursor:default!important}
+    .poetry-letter:hover{border-color:transparent!important;background:transparent!important}
+    .greeting{pointer-events:none!important;cursor:default!important}
+    .greeting:hover{border-color:transparent!important;background:transparent!important}
+    .rt-perm{font-size:11px;line-height:1.45;color:rgba(255,236,214,.68);padding:0 2px 2px}
+    body.room-readonly #btn-blessing,body.room-readonly #theme-group{opacity:.42}
+    .volume-wrap{display:inline-flex;align-items:center;gap:3px;padding-left:4px}
+    #music-volume{width:64px;accent-color:var(--accent);cursor:pointer}
+
+    /* SAMPLE ONLY: personalized opening cover. Not present on the production page. */
+    body.entry-gate-open{overflow:hidden}
+    .entry-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px 28px 28px;box-sizing:border-box;text-align:center;color:#fff3d6;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;outline:none;
+      background:
+        radial-gradient(circle at 18% 17%, rgba(255,238,180,.78) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 82% 12%, rgba(255,238,180,.62) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 72% 24%, rgba(190,238,224,.52) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 11% 34%, rgba(255,238,180,.56) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 90% 39%, rgba(255,238,180,.5) 0 1.1px, transparent 1.6px),
+        radial-gradient(circle at 26% 47%, rgba(190,238,224,.5) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 69% 59%, rgba(255,238,180,.34) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 8% 64%, rgba(255,238,180,.4) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 91% 72%, rgba(190,238,224,.42) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 24% 82%, rgba(255,238,180,.36) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 73% 89%, rgba(255,238,180,.38) 0 1.1px, transparent 1.7px),
+        radial-gradient(ellipse at 50% 0%, #122a2d 0%, #071116 44%, #03060b 100%);
+      transition:opacity .7s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+      opacity:1; transform:scale(1);
+    }
+    .entry-gate.is-leaving{opacity:0;transform:scale(1.035);pointer-events:none}
+    .entry-gate[hidden]{display:none!important}
+    .entry-gate::before{content:"";position:absolute;width:min(88vw,530px);height:min(88vw,530px);left:50%;top:38%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(245,192,92,.14) 0%,rgba(245,192,92,.06) 35%,transparent 70%);pointer-events:none}
+    .entry-gate-inner{position:relative;max-width:390px;width:100%;display:flex;flex-direction:column;align-items:center}
+    .entry-tree{width:112px;height:148px;overflow:visible;margin:0 0 2px;filter:drop-shadow(0 0 12px rgba(250,212,130,.42));animation:entry-breathe 4.8s ease-in-out infinite}
+    @keyframes entry-breathe{0%,100%{transform:translateY(0) scale(1);opacity:.94}50%{transform:translateY(-4px) scale(1.025);opacity:1}}
+    .entry-gate-kicker{font:400 10px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:.33em;color:#d5af70;margin:0 0 28px;text-indent:.33em}
+    .entry-gate-to{font:400 14px/1.4 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.09em;color:#e7d6b0;margin:0 0 12px}
+    .entry-gate h2{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC","STSong",serif;font-weight:400;font-size:clamp(40px,11.6vw,56px);line-height:1.26;letter-spacing:.06em;margin:0 0 22px;color:#fff6dd;text-shadow:0 0 22px rgba(247,194,96,.35),0 2px 0 rgba(0,0,0,.38)}
+    .entry-gate-sub{font:400 13px/1.4 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.09em;color:#bcae96;margin:0;opacity:.95}
+    .entry-gate .entry-enter{margin:26px 0 14px;padding:13px 27px 14px 28px;border:1px solid rgba(245,210,139,.66);border-radius:999px;background:linear-gradient(180deg,rgba(246,206,128,.15),rgba(246,206,128,.055));color:#ffe8b8;font:500 16px/1.2 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.16em;box-shadow:0 0 0 5px rgba(245,204,118,.035),0 0 36px rgba(247,190,77,.17);cursor:pointer;transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
+    .entry-gate .entry-enter:hover,.entry-gate .entry-enter:focus-visible{background:linear-gradient(180deg,rgba(246,206,128,.25),rgba(246,206,128,.09));box-shadow:0 0 0 6px rgba(245,204,118,.05),0 0 46px rgba(247,190,77,.27);outline:none;transform:translateY(-1px)}
+    .entry-gate .entry-enter .spark{display:inline-block;margin:0 8px;font-size:11px;vertical-align:1px;color:#f8d47b}
+    .entry-gate-from{font:400 12px/1.5 'Microsoft YaHei','PingFang SC',sans-serif;color:#b49e76;letter-spacing:.12em;margin:22px 0 0}
+    .entry-gate-from::before{content:"";display:block;width:36px;height:1px;background:rgba(209,168,104,.65);margin:0 auto 13px}
+    @media (max-height:700px){.entry-tree{width:86px;height:113px}.entry-gate-kicker{margin-bottom:16px}.entry-gate h2{font-size:38px;margin-bottom:16px}.entry-gate .entry-enter{margin-top:18px}.entry-gate-from{margin-top:14px}.entry-gate-to{margin-bottom:7px}}
+    @media (prefers-reduced-motion:reduce){.entry-tree{animation:none}.entry-gate{transition-duration:.01s}}
+  </style>
+</head>
+<body class="intro-pending entry-gate-open">
+  <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-desc" tabindex="-1">
+    <div class="entry-gate-inner">
+      <svg class="entry-tree" viewBox="0 0 120 160" aria-hidden="true">
+        <defs><radialGradient id="entryStarHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe5a0" stop-opacity=".65"/><stop offset="100%" stop-color="#ffe5a0" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="60" cy="29" r="27" fill="url(#entryStarHalo)"/>
+        <path d="M60 7l5.1 10.9 12 1.6-8.8 8.4 2.2 11.9L60 34l-10.5 5.8 2.2-11.9-8.8-8.4 12-1.6z" fill="#f9d57e"/>
+        <path d="M60 46C54 57 46 69 43 77h9C44 89 33 102 29 111h12C31 125 24 137 20 147h80c-4-10-11-22-21-36h12C83 102 72 89 66 77h9C69 69 64 57 60 46Z" fill="rgba(247,206,128,.055)" stroke="#e8c57c" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M60 56V147" stroke="#f4d58e" stroke-width="1.1" opacity=".5"/>
+        <path d="M44 83h32M35 112h50M30 123h60" stroke="#f4d58e" stroke-width="1.15" opacity=".35" stroke-linecap="round"/>
+        <g fill="#ffe6a6"><circle cx="49" cy="73" r="1.7"/><circle cx="70" cy="85" r="1.3"/><circle cx="42" cy="102" r="1.4"/><circle cx="76" cy="108" r="1.6"/><circle cx="57" cy="118" r="1.2"/><circle cx="38" cy="131" r="1.3"/><circle cx="81" cy="137" r="1.5"/><circle cx="66" cy="141" r="1.1"/></g>
+      </svg>
+      <p class="entry-gate-kicker">A CHRISTMAS WISH FOR YOU</p>
+      <p class="entry-gate-to">TO · 亲爱的韵小姐</p>
+      <h2 id="entry-title">有一棵圣诞树<br>想为你点亮</h2>
+      <p id="entry-desc" class="entry-gate-sub">点开链接，收下这份圣诞祝福</p>
+      <button id="entry-enter" class="entry-enter" type="button"><span class="spark" aria-hidden="true">✦</span>点亮圣诞树<span class="spark" aria-hidden="true">✦</span></button>
+      <p class="entry-gate-sub">轻触开启音乐与星河</p>
+      <p class="entry-gate-from">来自 韵小姐 的圣诞祝福</p>
+    </div>
+  </div>
+
+  <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
+
+  <h1
+    id="greeting"
+    class="greeting"
+  >Merry Christmas</h1>
+
+  <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
+    <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">❚❚</button>
+    <button id="btn-replay" class="tool-btn icon-btn" title="重播开场动画 (I)" aria-label="重播开场动画">✦</button>
+    <button id="btn-mode" class="tool-btn" title="切换圣诞树与星云散开 (X)" aria-label="切换树形或星云模式">
+      <span id="mode-label">星云散开</span>
+    </button>
+    <button id="btn-photo-fireworks" class="tool-btn" type="button" aria-pressed="false">烟花秀</button>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div id="theme-group" class="theme-group" role="group" aria-label="主题配色切换"></div>
+
+    <div class="divider mobile-break" aria-hidden="true"></div>
+
+    <label class="quality-wrap" for="select-quality">
+      <span class="quality-title">画质</span>
+      <select id="select-quality" aria-label="渲染画质">
+        <option value="low">流畅</option>
+        <option value="medium" selected>标准</option>
+        <option value="high">精细</option>
+      </select>
+    </label>
+
+    <button id="btn-cam" class="tool-btn cam-btn" title="开启摄像头手势交互" aria-label="开启或关闭手势控制">
+      <span class="cam-dot" aria-hidden="true"></span>
+      <span>手势</span>
+    </button>
+    <button id="btn-photos" class="tool-btn" title="管理交互照片挂件 (G)" aria-label="管理照片挂件">
+      <span>照片</span>
+      <span id="photo-badge" class="photo-badge hidden">0</span>
+    </button>
+    <button id="btn-blessing" class="tool-btn" title="编辑开场结束后的祝福文字" aria-label="编辑祝福文字">祝福</button>
+    <a id="make-own-tree" class="tool-btn hidden">制作我的圣诞树</a>
+
+    <button id="btn-reset" class="tool-btn" title="重置视角 (R)" aria-label="重置相机视角">重置</button>
+    <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
+    <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
+    <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
+    <label class="volume-wrap" for="music-volume" title="背景音乐音量（不影响烟花音效）">
+      <span class="quality-title">音乐</span>
+      <input id="music-volume" type="range" min="0" max="100" step="5" value="100" aria-label="背景音乐音量" />
+    </label>
+    <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
+    <div id="status" class="status">正在点亮星河…</div>
+  </div>
+  <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开设置 (H)" aria-label="展开设置">
+    <svg class="toolbar-restore-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="toolbar-restore-label">设置</span>
+  </button>
+  <button id="btn-landscape" class="landscape-toggle" type="button" hidden>横屏</button>
+  <button id="btn-sound" class="sound-toggle pending" type="button" title="音乐已默认开启，点击开始播放 (M)" aria-label="音乐已默认开启，点击开始播放" aria-pressed="true">
+    <svg class="sound-icon sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+    </svg>
+    <svg class="sound-icon sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+      <path d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <div id="intro-poetry" class="intro-poetry hidden" aria-hidden="true">
+<div id="poetry-letter" class="poetry-letter" aria-label="祝福语，请在祝福页面修改">
+      <div id="poetry-to" class="poetry-to"></div>
+      <div id="poetry-lines" class="poetry-lines"></div>
+    </div>
+  </div>
+
+  <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
+
+  <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
+    <div class="cam-hud-header">
+      <span class="cam-hud-title">手势交互</span>
+      <div class="cam-hud-actions">
+        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="收起或展开摄像头画面" aria-label="收起摄像头画面">收起</button>
+        <button id="btn-cam-close" class="cam-close" title="关闭摄像头" aria-label="关闭摄像头">×</button>
+      </div>
+    </div>
+    <div class="cam-preview-wrap">
+      <video id="webcam-video" playsinline muted></video>
+      <canvas id="webcam-canvas" width="208" height="156"></canvas>
+    </div>
+    <div id="gesture-badge" class="gesture-badge">准备中…</div>
+    <div id="cam-progress" class="cam-progress hidden" aria-hidden="true">
+      <div id="cam-progress-bar" class="cam-progress-bar"></div>
+    </div>
+    <div id="cam-error" class="cam-error hidden"></div>
+    <div class="gesture-legend">
+      <span>✊ 聚树</span>
+      <span>🖐 星云</span>
+      <span>🤏 抓照/星光</span>
+      <span>👋 旋转/远近缩放</span>
+      <span class="gesture-fireworks">
+        3 → 2 → 1 · 烟花秀<br>
+        <svg width="90" height="24" viewBox="0 0 90 24" role="img" aria-label="用同一只手伸出食指、中指和无名指，再依次收起无名指、中指">
+          <defs>
+            <g id="fireworks-hand-palm">
+              <path fill="#e8bf70" d="M4 11.5c-1.4.1-2.5 1.2-2.5 2.7 0 .8.3 1.5.8 2.1l3.1 3.6c1.3 1.5 2.6 2.1 4.8 2.1h3.6c3.7 0 6.2-2.7 6.2-6.2V13c0-1.5-1.1-2.6-2.6-2.6H7.6c-1 0-1.8.6-2.2 1.4-.4-.2-.9-.3-1.4-.3Z"/>
+              <path fill="none" stroke="#946529" stroke-linecap="round" d="M5.4 11.8 8 14.4c.6.6 1.6.8 2.4.5l1.8-.7"/>
+            </g>
+            <path id="fireworks-hand-index" d="M7 12 6.4 5.5"/>
+            <path id="fireworks-hand-middle" d="M11 12V3.5"/>
+          </defs>
+          <g fill="none" stroke="#e8bf70" stroke-width="3.2" stroke-linecap="round">
+            <use href="#fireworks-hand-index"/>
+            <use href="#fireworks-hand-middle"/>
+            <path d="M15 12l.6-6.5"/>
+            <use href="#fireworks-hand-index" x="34"/>
+            <use href="#fireworks-hand-middle" x="34"/>
+            <use href="#fireworks-hand-index" x="68"/>
+          </g>
+          <use href="#fireworks-hand-palm"/>
+          <use href="#fireworks-hand-palm" x="34"/>
+          <use href="#fireworks-hand-palm" x="68"/>
+          <path d="M24 12h7m-3-3 3 3-3 3m30-3h7m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </aside>
+
+  <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="photo-modal-title">星河照片挂件</strong>
+        <button id="btn-photo-close" class="cam-close" aria-label="关闭照片管理">×</button>
+      </div>
+      <div id="photo-edit-actions" class="photo-modal-actions">
+        <button id="btn-photo-upload" class="tool-btn active">上传照片</button>
+        <button id="btn-photo-clear" class="tool-btn">清空</button>
+        <button id="btn-tree-share" class="tool-btn">分享圣诞树</button>
+        <button id="btn-tree-share-manage" class="tool-btn">管理分享</button>
+      </div>
+      <p id="photo-modal-status" class="photo-modal-tip hidden" role="status"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+        <p class="photo-modal-tip">张掌或切换「星云散开」查看照片。点击照片可高清放大；放大后点「查看超清原图」可全屏缩放查看。</p>
+    </div>
+  </div>
+
+  <dialog id="tree-share-dialog" class="tree-share-dialog" aria-labelledby="tree-share-title">
+    <div class="photo-modal-header">
+      <strong id="tree-share-title">分享圣诞树</strong>
+      <form method="dialog">
+        <button id="tree-share-close" class="cam-close" aria-label="关闭分享窗口">×</button>
+      </form>
+    </div>
+    <div id="tree-share-content"></div>
+    <p id="tree-share-status" class="photo-modal-tip" role="status"></p>
+  </dialog>
+
+  <div id="blessing-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="blessing-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="blessing-modal-title">编辑冬日祝福</strong>
+        <button id="btn-blessing-close" class="cam-close" aria-label="关闭祝福编辑">×</button>
+      </div>
+      <label class="blessing-field">
+        <span>顶部大标题（首字母自动大写）</span>
+        <input id="input-blessing-greeting" class="blessing-input" type="text" maxlength="60" placeholder="Merry Christmas" />
+      </label>
+      <label class="blessing-field">
+        <span>称呼 / 抬头</span>
+        <input id="input-blessing-to" class="blessing-input" type="text" maxlength="40" placeholder="例如：TO: 亲爱的你" />
+      </label>
+      <label class="blessing-field">
+        <span>祝福正文（每行一句）</span>
+        <textarea id="input-blessing-body" class="blessing-textarea" rows="6" placeholder="每行输入一句祝福语…"></textarea>
+      </label>
+      <div class="blessing-firework-fields">
+        <label class="blessing-field">
+          <span>祝福者名字（选填）</span>
+          <input id="input-blessing-sender" class="blessing-input" type="text" maxlength="16" placeholder="例如 小雪" />
+        </label>
+        <label class="blessing-field">
+          <span>烟花文字</span>
+          <input id="input-blessing-firework" class="blessing-input" type="text" maxlength="24" placeholder="圣诞快乐" />
+        </label>
+      </div>
+      <div class="photo-modal-actions">
+        <button id="btn-blessing-save" class="tool-btn active">保存并预览</button>
+        <button id="btn-blessing-reset" class="tool-btn">恢复默认</button>
+        <button id="btn-blessing-cancel" class="tool-btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="rt-fab" class="rt-fab" type="button" aria-expanded="false" aria-controls="rt-panel" aria-label="实时共享">
+    <span class="rt-dot" id="rt-fab-dot" data-state="offline"></span>
+    <span class="rt-fab-label">实时</span>
+    <span class="rt-fab-count" id="rt-fab-count">·</span>
+  </button>
+
+  <aside id="rt-panel" class="rt-panel hidden" aria-label="实时共享面板">
+    <header class="rt-head">
+      <span class="rt-dot" id="rt-status-dot" data-state="offline"></span>
+      <strong class="rt-title">实时共享</strong>
+      <span id="rt-status-text" class="rt-status-text">正在连接实时通道…</span>
+      <button id="rt-close" class="rt-close" type="button" aria-label="收起实时面板">×</button>
+    </header>
+    <div class="rt-meta">
+      <span>房间 <code id="rt-room">main</code></span>
+      <span id="rt-online">离线</span>
+    </div>
+    <div class="rt-toggles">
+      <label class="rt-toggle"><input type="checkbox" id="rt-sync-blessing" checked /><span>同步大家的祝福</span></label>
+      <label class="rt-toggle"><input type="checkbox" id="rt-sync-theme" checked /><span>同步主题配色</span></label>
+      <label class="rt-toggle" title="开启后只有房主可以修改标题、祝福、主题和留言"><input type="checkbox" id="rt-edit-lock" /><span>仅房主可编辑</span></label>
+    </div>
+    <div id="rt-perm" class="rt-perm">所有成员都可编辑</div>
+    <div id="rt-events" class="rt-events" aria-live="polite"></div>
+    <form id="rt-form" class="rt-form">
+      <input id="rt-name" class="rt-input rt-name" type="text" maxlength="12" placeholder="我的昵称" aria-label="我的昵称" />
+      <div class="rt-send-row">
+        <input id="rt-msg" class="rt-input" type="text" maxlength="60" placeholder="留一句话，所有人都能看到…" aria-label="实时留言" />
+        <button class="rt-send" type="submit">发送</button>
+      </div>
+    </form>
+    <div class="rt-foot">
+      <button id="rt-invite" class="rt-link" type="button">复制房间链接</button>
+      <span aria-hidden="true">·</span>
+      <a class="rt-link" href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">原版作者 zwxll</a>
+    </div>
+  </aside>
+
+  <div id="hint" class="hint">拖拽旋转 · 滚轮缩放 · 点击撒星光/照片 · G 抓照片 · Space 暂停 · X 星云</div>
+  <div class="brand-mark" aria-hidden="true">✧ Galaxy Christmas Tree ✧</div>
+
+  <canvas id="blessing-finale" class="blessing-finale" role="img" hidden></canvas>
+
+  <div id="webgl-error" class="error-overlay hidden">
+    <strong id="webgl-error-title">无法启动 3D 星河场景</strong>
+    <p id="webgl-error-text">请使用支持 WebGL2 的最新版 Chrome、Edge、Safari 或 Firefox，并开启硬件加速。</p>
+    <div id="share-fallback" class="hidden"></div>
+  </div>
+
+  <script>
+  (() => {
+    const volume = document.getElementById('music-volume');
+    if (!volume) return;
+    let saved = null;
+    try { saved = localStorage.getItem('galaxy_music_volume'); } catch {}
+    if (saved !== null && Number.isFinite(Number(saved))) {
+      volume.value = String(Math.max(0, Math.min(100, Number(saved))));
+    }
+    const apply = () => {
+      const v = Math.max(0, Math.min(100, Number(volume.value) || 0));
+      try { localStorage.setItem('galaxy_music_volume', String(v)); } catch {}
+      const sound = globalThis.__galaxySound;
+      if (sound && sound.musicVolumeGain) sound.musicVolumeGain.gain.value = v / 100;
+    };
+    volume.addEventListener('input', apply);
+    volume.addEventListener('change', apply);
+    const timer = setInterval(() => {
+      if (globalThis.__galaxySound) { apply(); clearInterval(timer); }
+    }, 200);
+    setTimeout(() => clearInterval(timer), 15000);
+  })();
+  </script>
+
+  <script>
+  /* SAMPLE ONLY: click-to-open gate. It unlocks audio via the app's existing
+     pointerdown listener, then replays the original opening animation. */
+  (() => {
+    const gate = document.getElementById('entry-gate');
+    if (!gate) return;
+    const btn = document.getElementById('entry-enter');
+    let leaving = false;
+    function reveal() {
+      if (leaving) return;
+      leaving = true;
+      gate.classList.add('is-leaving');
+      gate.setAttribute('aria-hidden', 'true');
+      let replayed = false;
+      function replayWhenReady() {
+        if (replayed) return true;
+        if (!window.__xmasRealtime) return false;
+        replayed = true;
+        const replay = document.getElementById('btn-replay');
+        if (replay) replay.click();
+        try { if (window.__galaxySound && typeof window.__galaxySound.unlock === 'function') window.__galaxySound.unlock({ fromGesture: true }); } catch (e) {}
+        return true;
+      }
+      replayWhenReady();
+      if (!replayed) {
+        const timer = setInterval(() => { if (replayWhenReady()) clearInterval(timer); }, 80);
+        setTimeout(() => clearInterval(timer), 8000);
+      }
+      setTimeout(() => { gate.hidden = true; document.body.classList.remove('entry-gate-open'); }, 850);
+    }
+    gate.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); reveal(); });
+    window.addEventListener('keydown', (event) => {
+      if (!leaving && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); reveal(); }
+    });
+    // If the device cannot start WebGL, let the sample's real error message show instead of trapping it behind the cover.
+    setTimeout(() => { const err = document.getElementById('webgl-error'); if (err && !err.classList.contains('hidden')) { gate.hidden = true; document.body.classList.remove('entry-gate-open'); } }, 12000);
+  })();
+  </script>
+
+</body>
+</html>
